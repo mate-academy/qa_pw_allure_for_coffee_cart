@@ -5,11 +5,11 @@ import { Logger } from '../../src/common/logger/Logger';
 
 export const test = base.extend<
   {
-    cartPage;
-    menuPage;
+    cartPage: CartPage;
+    menuPage: MenuPage;
   },
   {
-    logger;
+    logger: Logger;
   }
 >({
   cartPage: async ({ page }, use) => {
