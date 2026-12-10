@@ -1,3 +1,4 @@
+import * as allure from 'allure-js-commons';
 import { test } from '../../../_fixtures/fixtures';
 import {
   unitPriceFormatStr,
@@ -16,6 +17,14 @@ testParameters.forEach(({ coffee, price }) => {
     menuPage,
     cartPage,
   }) => {
+    await allure.parentSuite('Customer site');
+    await allure.suite('Cart');
+    await allure.subSuite('Add to cart');
+    await allure.epic('Customer site');
+    await allure.feature('Cart');
+    await allure.story('Customer adds coffee to the cart');
+    await allure.severity(allure.Severity.CRITICAL);
+
     const totalPriceStr = priceFormatStr(price);
     const unitPriceStr = unitPriceFormatStr(price, 1);
 
